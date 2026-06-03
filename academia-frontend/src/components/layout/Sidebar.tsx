@@ -14,7 +14,6 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import PeopleIcon from '@mui/icons-material/People';
 import PaymentIcon from '@mui/icons-material/Payment';
 import AssessmentIcon from '@mui/icons-material/Assessment';
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 
 export const DRAWER_WIDTH = 240;
 export const DRAWER_COLLAPSED = 64;
@@ -56,20 +55,36 @@ const Sidebar: React.FC<SidebarProps> = ({ open }) => {
         display="flex"
         alignItems="center"
         gap={1.5}
-        px={open ? 2.5 : 1.5}
-        py={2.5}
-        sx={{ minHeight: 64 }}
+        px={open ? 2 : 0}
+        py={1}
+        sx={{ minHeight: 72, justifyContent: open ? 'flex-start' : 'center' }}
       >
-        <FitnessCenterIcon sx={{ color: '#f59340', fontSize: 32, flexShrink: 0 }} />
-        {open && (
-          <Box>
-            <Typography variant="subtitle1" sx={{ color: '#fff', fontWeight: 800, lineHeight: 1.1 }}>
-              Lady Fitness
-            </Typography>
-            <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)' }}>
-              Gestão Completa
-            </Typography>
+        {open ? (
+          <Box display="flex" alignItems="center" gap={1.5}>
+            <Box
+              component="img"
+              src="/logo.png"
+              alt="Lady Fitness"
+              sx={{ height: 52, objectFit: 'contain' }}
+            />
+            <Box>
+              <Typography variant="subtitle1" sx={{ color: '#fff', fontWeight: 800, lineHeight: 1.1 }}>
+                Lady Fitness
+              </Typography>
+              <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)' }}>
+                Gestão Completa
+              </Typography>
+            </Box>
           </Box>
+        ) : (
+          <Tooltip title="Lady Fitness" placement="right">
+            <Box
+              component="img"
+              src="/logo.png"
+              alt="Lady Fitness"
+              sx={{ height: 36, objectFit: 'contain' }}
+            />
+          </Tooltip>
         )}
       </Box>
 
