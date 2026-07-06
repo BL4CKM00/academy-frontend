@@ -54,7 +54,11 @@ const Pagamentos: React.FC = () => {
   const [searchAluno, setSearchAluno] = useState('');
   const [gerarOpen, setGerarOpen] = useState(false);
   const [selectedAlunoId, setSelectedAlunoId] = useState<number | ''>('');
-  const [pagarTarget, setPagarTarget] = useState<{ id: number; termo: string } | null>(null);
+  const [pagarTarget, setPagarTarget] =
+  useState<(Pagamento & {
+      aluno?: Aluno;
+      status?: string;
+  }) | null>(null);
 
   const { data: pagamentos = [], isLoading: loadPag, isError: errPag, refetch } = useQuery({
     queryKey: ['pagamentos'],
@@ -199,7 +203,7 @@ const Pagamentos: React.FC = () => {
                             variant="outlined"
                             color="success"
                             startIcon={<CheckCircleIcon />}
-                            onClick={() => setPagarTarget({ id: p.id, termo: p.aluno?.codigo || String(p.aluno_id) })}
+                            onClick={() => setPagarTarget(p)}
                           >
                             Pagar
                           </Button>
@@ -230,7 +234,8 @@ const Pagamentos: React.FC = () => {
         <DialogTitle sx={{ fontWeight: 700 }}>Confirmar Pagamento</DialogTitle>
         <DialogContent>
           <Typography>
-            Confirmar pagamento do aluno <strong>{alunoMap[pagarTarget?.id || -1]?.nome || pagarTarget?.termo}</strong>?
+              Confirmar pagamento do aluno{" "}
+              <strong>{pagarTarget?.aluno?.nome}</strong>?
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
@@ -240,7 +245,14 @@ const Pagamentos: React.FC = () => {
             color="success"
             disabled={pagando}
             startIcon={pagando ? <CircularProgress size={16} color="inherit" /> : <CheckCircleIcon />}
-            onClick={() => pagarTarget && pagar(pagarTarget.termo)}
+            onClick={() => {
+              if (!pagarTarget) return;
+
+              pagar(
+                  pagarTarget.aluno?.codigo ||
+                  String(pagarTarget.aluno_id)
+              );
+          }}
           >
             Confirmar Pagamento
           </Button>

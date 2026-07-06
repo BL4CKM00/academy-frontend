@@ -12,6 +12,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Alunos = lazy(() => import('./pages/Alunos'));
 const Pagamentos = lazy(() => import('./pages/Pagamentos'));
 const Relatorios = lazy(() => import('./pages/Relatorios'));
+const Estoque = lazy(() => import('./pages/Estoque'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,6 +33,7 @@ const App: React.FC = () => (
                 <Route path="/alunos" element={<Alunos />} />
                 <Route path="/pagamentos" element={<Pagamentos />} />
                 <Route path="/relatorios" element={<Relatorios />} />
+                <Route path="/estoque" element={<Estoque />} />
               </Routes>
             </Suspense>
           </Layout>

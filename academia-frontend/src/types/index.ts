@@ -53,3 +53,49 @@ export interface RelatorioAluno {
   competencia: string;
   status: StatusPagamento;
 }
+
+export interface Produto {
+  id: number;
+  codigo: string;
+  tipo: string;
+  tamanho: string;
+  cor: string;
+  descricao: string | null;
+  valor_compra: number;
+  percentual_lucro: number;
+  valor_venda: number;
+  quantidade: number;
+  saldo: number;
+  estoque_minimo: number;
+  ativo: boolean;
+}
+
+export interface ProdutoCreate {
+  tipo: string;
+  tamanho: string;
+  cor: string;
+  descricao?: string;
+  valor_compra: number;
+  percentual_lucro: number;
+  quantidade: number;
+  estoque_minimo: number;
+}
+
+export interface ProdutoUpdate {
+  tipo: string;
+  tamanho: string;
+  cor: string;
+  descricao?: string;
+  valor_compra: number;
+  percentual_lucro: number;
+  quantidade: number;
+  estoque_minimo: number;
+  ativo: boolean;
+}
+
+export interface ResumoVendasMes {
+  mes: string;
+  total_vendas: number;
+  total_itens: number;
+  receita_total: number;
+}

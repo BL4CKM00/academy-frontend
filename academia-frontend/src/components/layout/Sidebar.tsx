@@ -14,6 +14,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import PeopleIcon from '@mui/icons-material/People';
 import PaymentIcon from '@mui/icons-material/Payment';
 import AssessmentIcon from '@mui/icons-material/Assessment';
+import InventoryIcon from '@mui/icons-material/Inventory';
 
 export const DRAWER_WIDTH = 240;
 export const DRAWER_COLLAPSED = 64;
@@ -23,6 +24,7 @@ const navItems = [
   { label: 'Alunos', icon: <PeopleIcon />, path: '/alunos' },
   { label: 'Pagamentos', icon: <PaymentIcon />, path: '/pagamentos' },
   { label: 'Relatórios', icon: <AssessmentIcon />, path: '/relatorios' },
+  { label: 'Estoque', icon: <InventoryIcon />, path: '/estoque' },
 ];
 
 interface SidebarProps {

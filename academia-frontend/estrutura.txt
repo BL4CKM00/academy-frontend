@@ -1,0 +1,58 @@
+.
+├── README.md
+├── eslint.config.js
+├── estrutura.txt
+├── index.html
+├── package-lock.json
+├── package.json
+├── projeto.txt
+├── public
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── logo.png
+├── src
+│   ├── App.css
+│   ├── App.tsx
+│   ├── api
+│   │   ├── client.ts
+│   │   └── services.ts
+│   ├── assets
+│   │   ├── hero.png
+│   │   ├── react.svg
+│   │   └── vite.svg
+│   ├── components
+│   │   ├── common
+│   │   │   ├── ConfirmDialog.tsx
+│   │   │   ├── SnackbarProvider.tsx
+│   │   │   └── States.tsx
+│   │   └── layout
+│   │       ├── Header.tsx
+│   │       ├── Layout.tsx
+│   │       └── Sidebar.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   ├── pages
+│   │   ├── Alunos
+│   │   │   ├── AlunoFormDialog.tsx
+│   │   │   └── index.tsx
+│   │   ├── Dashboard
+│   │   │   └── index.tsx
+│   │   ├── Pagamentos
+│   │   │   └── index.tsx
+│   │   └── Relatorios
+│   │       └── index.tsx
+│   ├── theme
+│   │   └── index.ts
+│   ├── types
+│   │   └── index.ts
+│   ├── utils
+│   │   └── index.ts
+│   └── {api,components
+│       └── {common,layout},hooks,pages
+│           └── {Dashboard,Alunos,Pagamentos,Relatorios},types,utils,theme}
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
+
+19 directories, 37 files
